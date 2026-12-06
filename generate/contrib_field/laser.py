@@ -5,6 +5,7 @@ from __future__ import annotations
 from .hud import add_background, draw_chrome
 from .layout import geom_for
 from .model import Calendar, Day, footer_text
+from .roll import Roll, prepare
 from .svg import Svg, esc, num, rect
 
 THEMES = {
@@ -52,16 +53,18 @@ KICKER = "LASER LOCK"
 DUR = 12.0
 
 
-def render(calendar: Calendar, theme_name: str) -> str:
-    theme = THEMES[theme_name]
+def render(calendar: Calendar, theme_name: str, roll: Roll | None = None) -> str:
+    global DUR
+    stats = calendar.stats()
+    theme, roll, mission = prepare(THEMES, "laser", theme_name, roll, stats)
+    DUR = roll.scale(12.0)
     geom = geom_for(calendar)
     columns = calendar.columns()
-    stats = calendar.stats()
     targets = sorted((day for day in calendar.days if day.count > 0), key=lambda day: day.date)
     prefix = f"laser-{theme_name}"
     svg = Svg()
     add_background(svg, prefix, theme, geom.width, geom.height)
-    _cells(svg, geom, columns, theme)
+    _cells(svg, geom, columns, theme, roll.cell_rx)
     _turret(svg, geom, theme)
     if targets:
         _beam(svg, geom, targets, theme)
@@ -74,19 +77,20 @@ def render(calendar: Calendar, theme_name: str) -> str:
         theme,
         geom,
         login=calendar.login,
-        kicker=KICKER,
+        kicker=mission.kicker,
         stats=stats,
         columns=columns,
         footer=footer_text(stats),
+        mission=mission,
     )
     desc = (
-        f"Laser lock on {calendar.login}'s GitHub contributions. "
-        f"The reticle acquires {len(targets)} commit days."
+        f"Orbital defence grid for {calendar.login}. {mission.ship}, {mission.stardate}. "
+        f"The reticle acquires {len(targets)} targets."
     )
-    return svg.render(geom.width, geom.height, f"{calendar.login} laser lock", desc)
+    return svg.render(geom.width, geom.height, f"{calendar.login} defence grid", desc)
 
 
-def _cells(svg: Svg, geom, columns, theme: dict) -> None:
+def _cells(svg: Svg, geom, columns, theme: dict, rx: float) -> None:
     for column in columns:
         for day in column:
             if day is None:
@@ -107,7 +111,7 @@ def _cells(svg: Svg, geom, columns, theme: dict) -> None:
                     fill=theme["levels"][level],
                     stroke=theme["active_stroke"] if level else theme["empty_stroke"],
                     sw=1.15 if level else 0.7,
-                    rx=2.2,
+                    rx=rx,
                 )
                 + "</g>"
             )

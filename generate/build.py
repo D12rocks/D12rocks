@@ -14,13 +14,16 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from contrib_field import circuit, glitch, laser, matrix, sonar, spectrum, synapse, terminal
+from contrib_field import circuit, glitch, glyph, laser, matrix, sonar, spectrum, synapse, terminal, warp
 from contrib_field.fetch import FetchError, dump_calendar, load_calendar
+from contrib_field.roll import roll_for
 from contrib_field.svg import assert_safe
 
 RENDERERS = (
@@ -32,6 +35,8 @@ RENDERERS = (
     ("laser", laser.render),
     ("spectrum", spectrum.render),
     ("glitch", glitch.render),
+    ("warp", warp.render),
+    ("glyph", glyph.render),
 )
 THEMES = ("dark", "light")
 
@@ -44,6 +49,7 @@ def main() -> int:
     parser.add_argument("--dump", help="Write the normalized calendar JSON")
     parser.add_argument("--out", default="dist", help="Directory for SVG files")
     parser.add_argument("--only", default="", help="Comma-separated animation names")
+    parser.add_argument("--date", help="Mission date YYYY-MM-DD. Default is today, so each run is that day's ship.")
     args = parser.parse_args()
 
     import os
@@ -56,10 +62,17 @@ def main() -> int:
         return 1
 
     stats = calendar.stats()
+    mission_day = date.fromisoformat(args.date) if args.date else None
+    roll = roll_for(mission_day)
     print(
         f"source={source} login={calendar.login} days={len(calendar.days)} "
         f"commits={stats.total} active={stats.active_days} "
         f"peak={stats.peak_label} streak={stats.current_streak}/{stats.longest_streak}"
+    )
+    print(
+        f"mission={roll.day.isoformat()} {roll.stardate} ship={roll.ship} "
+        f"sector={roll.sector} system={roll.system} ai={roll.ai} "
+        f"featured={roll.featured} hue={roll.hue} speed={roll.speed}"
     )
     if args.dump:
         dump_calendar(calendar, args.dump)
@@ -73,12 +86,20 @@ def main() -> int:
         if selected and name not in selected:
             continue
         for theme in THEMES:
-            svg = render(calendar, theme)
+            svg = render(calendar, theme, roll)
             assert_safe(svg)
             path = out_dir / f"{name}-{theme}.svg"
             path.write_text(svg, encoding="utf-8")
             written.append(path)
             print(f"  {path.name:24} {path.stat().st_size:7} bytes")
+    if not selected or roll.featured in selected:
+        for theme in THEMES:
+            source_svg = out_dir / f"{roll.featured}-{theme}.svg"
+            if source_svg.exists():
+                featured = out_dir / f"featured-{theme}.svg"
+                shutil.copyfile(source_svg, featured)
+                written.append(featured)
+                print(f"  {featured.name:24} {featured.stat().st_size:7} bytes  <- {roll.featured}")
     if not written:
         print("error: nothing generated", file=sys.stderr)
         return 1

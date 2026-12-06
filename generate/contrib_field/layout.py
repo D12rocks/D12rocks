@@ -7,15 +7,16 @@ from dataclasses import dataclass
 from .model import Calendar
 
 WIDTH = 880
-HEIGHT = 220
+HEIGHT = 238
 GRID_LEFT = 50.0
 GRID_RIGHT_PAD = 24.0
-GRID_TOP = 58.0
-GRID_BOTTOM = 186.0
-FOOTER_Y = 204.0
-TITLE_Y = 26.0
-RULE_Y = 38.0
-MONTH_Y = 48.0
+GRID_TOP = 74.0
+GRID_BOTTOM = 200.0
+FOOTER_Y = 220.0
+TITLE_Y = 22.0
+MISSION_Y = 40.0
+RULE_Y = 52.0
+MONTH_Y = 64.0
 
 
 @dataclass(frozen=True)

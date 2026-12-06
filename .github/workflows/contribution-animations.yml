@@ -2,7 +2,9 @@ name: Contribution animations
 
 # Rebuilds the contribution-field SVGs from the GitHub contribution calendar
 # and publishes them on the `output` branch, leaving main history free of
-# generated images. The profile README links those files directly.
+# generated images. Each run is seeded by the UTC date, so the mission
+# (ship, sector, palette, pace, featured reading) changes every day and
+# repeats if the job is dispatched again the same day.
 
 on:
   schedule:

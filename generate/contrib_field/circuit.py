@@ -5,6 +5,7 @@ from __future__ import annotations
 from .hud import add_background, draw_chrome
 from .layout import geom_for
 from .model import Calendar, footer_text, select_nodes
+from .roll import Roll, prepare
 from .svg import Svg, circle, fade, motion, num, rect
 
 THEMES = {
@@ -91,41 +92,42 @@ def _points(geom, nodes) -> list[tuple[float, float]]:
     return points
 
 
-def render(calendar: Calendar, theme_name: str) -> str:
-    theme = THEMES[theme_name]
+def render(calendar: Calendar, theme_name: str, roll: Roll | None = None) -> str:
+    stats = calendar.stats()
+    theme, roll, mission = prepare(THEMES, "circuit", theme_name, roll, stats)
     geom = geom_for(calendar)
     columns = calendar.columns()
-    stats = calendar.stats()
     prefix = f"circuit-{theme_name}"
     svg = Svg()
     add_background(svg, prefix, theme, geom.width, geom.height)
     _defs(svg, prefix, theme, geom)
     _buses(svg, geom, theme)
-    nodes = select_nodes(calendar.days, limit=18)
+    nodes = select_nodes(calendar.days, limit=roll.node_limit)
     route = ""
     length = 0.0
     if nodes:
         route, length = _path_through(_points(geom, nodes))
         _route_style(svg, route, theme)
-    _cells(svg, geom, columns, theme)
-    _flares(svg, geom, prefix, theme)
+    _cells(svg, geom, columns, theme, roll.cell_rx)
+    _flares(svg, geom, prefix, roll)
     if route:
-        _packets(svg, route, max(6.5, length / 130), theme)
+        _packets(svg, route, roll.scale(max(6.5, length / 130)), theme, roll.packets)
     draw_chrome(
         svg,
         theme,
         geom,
         login=calendar.login,
-        kicker=KICKER,
+        kicker=mission.kicker,
         stats=stats,
         columns=columns,
         footer=footer_text(stats),
+        mission=mission,
     )
     desc = (
-        f"Animated circuit board of {calendar.login}'s GitHub contributions. "
-        f"{stats.total} commits, {stats.active_days} active days."
+        f"Starship reactor core for {calendar.login}. {mission.ship}, {mission.stardate}. "
+        f"{stats.total} pulses, {stats.active_days} live cells."
     )
-    return svg.render(geom.width, geom.height, f"{calendar.login} circuit bus", desc)
+    return svg.render(geom.width, geom.height, f"{calendar.login} reactor core", desc)
 
 
 def _defs(svg: Svg, prefix: str, theme: dict, geom) -> None:
@@ -172,7 +174,7 @@ def _route_style(svg: Svg, path: str, theme: dict) -> None:
     )
 
 
-def _cells(svg: Svg, geom, columns, theme: dict) -> None:
+def _cells(svg: Svg, geom, columns, theme: dict, rx: float) -> None:
     for column in columns:
         for day in column:
             if day is None:
@@ -194,7 +196,7 @@ def _cells(svg: Svg, geom, columns, theme: dict) -> None:
                     fill=theme["levels"][level],
                     stroke=stroke,
                     sw=1.15 if level else 0.75,
-                    rx=2.5,
+                    rx=rx,
                 )
                 + "</g>"
             )
@@ -204,13 +206,14 @@ def _cells(svg: Svg, geom, columns, theme: dict) -> None:
                 svg.el(circle(cx, cy, 1.45, fill=theme["via"]))
 
 
-def _flares(svg: Svg, geom, prefix: str, theme: dict) -> None:
-    del theme
-    dur = 7.4
+def _flares(svg: Svg, geom, prefix: str, roll: Roll) -> None:
+    dur = roll.scale(7.4)
     flare_w = 42
     half = flare_w / 2
     travel_from = geom.left - 8 - half
     travel_to = geom.grid_right + 8 + half
+    if roll.direction < 0:
+        travel_from, travel_to = travel_to, travel_from
     svg.el(f'<g clip-path="url(#{prefix}-clip)">')
     for row in range(geom.rows):
         y = geom.row_center(row)
@@ -227,8 +230,7 @@ def _flares(svg: Svg, geom, prefix: str, theme: dict) -> None:
     svg.el("</g>")
 
 
-def _packets(svg: Svg, path: str, dur: float, theme: dict) -> None:
-    packets = 3
+def _packets(svg: Svg, path: str, dur: float, theme: dict, packets: int) -> None:
     for index in range(packets):
         base = -(index * dur / packets)
         layers = (

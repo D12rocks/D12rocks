@@ -46,7 +46,15 @@
 
 ### 📈 My GitHub Stats
 
-Eight live readings of the last year of commits — regenerated daily.
+A new stardate every day. Today's featured reading is rewritten by the daily job — ship, sector, palette, and pace included. The systems below stay on the glass and restyle with the same mission.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/featured-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/featured-light.svg" />
+    <img alt="Today's featured sci-fi reading of Dhruv's GitHub contributions" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/featured-dark.svg" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>
@@ -102,6 +110,20 @@ Eight live readings of the last year of commits — regenerated daily.
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-light.svg" />
     <img alt="Glitch field: Dhruv's contribution grid tears and the commit days lock back in" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/warp-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/warp-light.svg" />
+    <img alt="Hyperspace lanes: Dhruv's commit days as beacons streaming past the ship" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/warp-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glyph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glyph-light.svg" />
+    <img alt="Xenogloss decoder: alien sigils over Dhruv's year, commit days resolved" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glyph-dark.svg" />
   </picture>
 </p>
 

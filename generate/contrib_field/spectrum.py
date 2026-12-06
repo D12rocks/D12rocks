@@ -7,6 +7,7 @@ import math
 from .hud import add_background, draw_chrome
 from .layout import geom_for
 from .model import Calendar, footer_text
+from .roll import Roll, prepare
 from .svg import Svg, num, rect, text
 
 THEMES = {
@@ -47,33 +48,34 @@ THEMES = {
 KICKER = "SPECTRUM"
 
 
-def render(calendar: Calendar, theme_name: str) -> str:
-    theme = THEMES[theme_name]
+def render(calendar: Calendar, theme_name: str, roll: Roll | None = None) -> str:
+    stats = calendar.stats()
+    theme, roll, mission = prepare(THEMES, "spectrum", theme_name, roll, stats)
     geom = geom_for(calendar)
     columns = calendar.columns()
-    stats = calendar.stats()
     prefix = f"spectrum-{theme_name}"
     svg = Svg()
     add_background(svg, prefix, theme, geom.width, geom.height)
     _scale(svg, geom, theme)
-    _bars(svg, geom, columns, theme)
-    _playhead(svg, geom, prefix, theme)
+    _bars(svg, geom, columns, theme, roll)
+    _playhead(svg, geom, prefix, theme, roll)
     draw_chrome(
         svg,
         theme,
         geom,
         login=calendar.login,
-        kicker=KICKER,
+        kicker=mission.kicker,
         stats=stats,
         columns=columns,
         footer=footer_text(stats),
         show_days=False,
+        mission=mission,
     )
     desc = (
-        f"Spectrum of {calendar.login}'s GitHub contributions. "
-        f"Each bar is one week. {stats.total} commits, peak {stats.peak_label}."
+        f"Deep-space signal for {calendar.login}. {mission.ship}, {mission.stardate}. "
+        f"{stats.total} on the carrier, peak {stats.peak_label}."
     )
-    return svg.render(geom.width, geom.height, f"{calendar.login} spectrum", desc)
+    return svg.render(geom.width, geom.height, f"{calendar.login} deep signal", desc)
 
 
 def _band(geom) -> tuple[float, float]:
@@ -97,13 +99,13 @@ def _scale(svg: Svg, geom, theme: dict) -> None:
         svg.el(text(geom.left - 8, y, label, fill=theme["muted"], size=8, anchor="end", spacing=0.5))
 
 
-def _bars(svg: Svg, geom, columns, theme: dict) -> None:
+def _bars(svg: Svg, geom, columns, theme: dict, roll: Roll) -> None:
     floor, span = _band(geom)
     totals = []
     for column in columns:
         totals.append(sum(day.count for day in column if day is not None))
     peak = max(totals) if totals else 0
-    bar_w = max(3.0, geom.step_x * 0.55)
+    bar_w = max(3.0, geom.step_x * roll.bar_w)
     for index, total in enumerate(totals):
         if peak <= 0 or total <= 0:
             height = 4.0
@@ -123,7 +125,7 @@ def _bars(svg: Svg, geom, columns, theme: dict) -> None:
         x = geom.left + index * geom.step_x + (geom.step_x - bar_w) / 2
         y = floor - height
         lift = 5 if total else 3
-        dur = 1.35 + (index % 6) * 0.12
+        dur = roll.scale(1.35 + (index % 6) * 0.12)
         begin = -((index * 0.09) % dur)
         svg.el(
             f'<rect x="{num(x)}" y="{num(y)}" width="{num(bar_w)}" height="{num(height)}" '
@@ -136,7 +138,7 @@ def _bars(svg: Svg, geom, columns, theme: dict) -> None:
         )
 
 
-def _playhead(svg: Svg, geom, prefix: str, theme: dict) -> None:
+def _playhead(svg: Svg, geom, prefix: str, theme: dict, roll: Roll) -> None:
     floor, span = _band(geom)
     top = floor - span
     svg.defs(
@@ -149,12 +151,14 @@ def _playhead(svg: Svg, geom, prefix: str, theme: dict) -> None:
     )
     start = geom.left - 28
     end = geom.grid_right + 8
+    if roll.direction < 0:
+        start, end = end, start
     svg.el(f'<g clip-path="url(#{prefix}-clip)">')
     svg.el(
         "<g>"
         f'<animateTransform attributeName="transform" type="translate" '
         f'from="{num(start)} {num(top)}" to="{num(end)} {num(top)}" '
-        f'dur="8s" repeatCount="indefinite"/>'
+        f'dur="{num(roll.scale(8))}s" repeatCount="indefinite"/>'
         f'<rect x="-24" y="0" width="24" height="{num(span)}" fill="url(#{prefix}-head)"/>'
         f'<rect x="0" y="0" width="1.4" height="{num(span)}" fill="{theme["playhead"]}" opacity="0.85"/>'
         "</g></g>"

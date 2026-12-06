@@ -5,6 +5,7 @@ from __future__ import annotations
 from .hud import add_background, draw_chrome
 from .layout import geom_for
 from .model import Calendar, footer_text
+from .roll import Roll, prepare
 from .svg import Svg, esc, num, rect
 
 THEMES = {
@@ -46,39 +47,44 @@ THEMES = {
     },
 }
 
-KICKER = "GLITCH FIELD"
-# A long hold, then a short tear, so the calendar stays readable.
-JITTER = "0 0;0 0;6 0;-5 0;0 0;3 0;0 0"
-JITTER_TIMES = "0;0.62;0.66;0.7;0.76;0.82;1"
+# A hold, then a tear, so the calendar stays readable. The day's roll picks one.
+PATTERNS = (
+    ("0 0;0 0;6 0;-5 0;0 0;3 0;0 0", "0;0.62;0.66;0.7;0.76;0.82;1"),
+    ("0 0;0 0;-8 0;7 0;-3 0;0 0", "0;0.48;0.54;0.62;0.74;1"),
+    ("0 0;5 0;0 0;-7 0;4 0;-2 0;0 0", "0;0.18;0.26;0.36;0.48;0.6;1"),
+)
 
 
-def render(calendar: Calendar, theme_name: str) -> str:
-    theme = THEMES[theme_name]
+def render(calendar: Calendar, theme_name: str, roll: Roll | None = None) -> str:
+    stats = calendar.stats()
+    theme, roll, mission = prepare(THEMES, "glitch", theme_name, roll, stats)
     geom = geom_for(calendar)
     columns = calendar.columns()
-    stats = calendar.stats()
+    pattern = PATTERNS[roll.glitch]
+    shift = 3 + roll.packets
     svg = Svg()
     add_background(svg, f"glitch-{theme_name}", theme, geom.width, geom.height)
-    _shifted_rows(svg, geom, columns, theme, dx=4, color=theme["magenta"], opacity=0.38, phase=0.0)
-    _shifted_rows(svg, geom, columns, theme, dx=-4, color=theme["cyan"], opacity=0.38, phase=0.04)
-    _main_rows(svg, geom, columns, theme)
-    _stable_commits(svg, geom, columns, theme)
-    _slice(svg, geom, theme)
+    _shifted_rows(svg, geom, columns, theme, dx=shift, color=theme["magenta"], opacity=0.38, phase=0.0, roll=roll, pattern=pattern)
+    _shifted_rows(svg, geom, columns, theme, dx=-shift, color=theme["cyan"], opacity=0.38, phase=0.04, roll=roll, pattern=pattern)
+    _main_rows(svg, geom, columns, theme, roll, pattern)
+    _stable_commits(svg, geom, columns, theme, roll.cell_rx)
+    _slice(svg, geom, theme, roll)
     draw_chrome(
         svg,
         theme,
         geom,
         login=calendar.login,
-        kicker=KICKER,
+        kicker=mission.kicker,
         stats=stats,
         columns=columns,
         footer=footer_text(stats),
+        mission=mission,
     )
     desc = (
-        f"Glitch field of {calendar.login}'s GitHub contributions. "
-        f"The frame tears and the {stats.active_days} commit days lock back into place."
+        f"Wormhole shear for {calendar.login}. {mission.ship}, {mission.stardate}. "
+        f"{stats.active_days} anchors hold the tunnel."
     )
-    return svg.render(geom.width, geom.height, f"{calendar.login} glitch field", desc)
+    return svg.render(geom.width, geom.height, f"{calendar.login} wormhole", desc)
 
 
 def _rows(columns) -> list[list]:
@@ -90,18 +96,30 @@ def _rows(columns) -> list[list]:
     return rows
 
 
-def _jitter(begin: float) -> str:
+def _jitter(begin: float, roll: Roll, pattern: tuple[str, str]) -> str:
+    values, times = pattern
     return (
-        f'<animateTransform attributeName="transform" type="translate" values="{JITTER}" '
-        f'keyTimes="{JITTER_TIMES}" calcMode="discrete" dur="2.8s" begin="{num(begin)}s" '
+        f'<animateTransform attributeName="transform" type="translate" values="{values}" '
+        f'keyTimes="{times}" calcMode="discrete" dur="{num(roll.scale(2.8))}s" begin="{num(begin)}s" '
         f'repeatCount="indefinite"/>'
     )
 
 
-def _shifted_rows(svg: Svg, geom, columns, theme: dict, dx: float, color: str, opacity: float, phase: float) -> None:
-    # The chromatic copy keeps its offset while it shears with the tear.
+def _shifted_rows(
+    svg: Svg,
+    geom,
+    columns,
+    theme: dict,
+    dx: float,
+    color: str,
+    opacity: float,
+    phase: float,
+    roll: Roll,
+    pattern: tuple[str, str],
+) -> None:
+    values, times = pattern
     shifts = []
-    for part in JITTER.split(";"):
+    for part in values.split(";"):
         jx = float(part.split()[0])
         shifts.append(f"{num(dx + jx)} 0")
     value_attr = ";".join(shifts)
@@ -111,7 +129,7 @@ def _shifted_rows(svg: Svg, geom, columns, theme: dict, dx: float, color: str, o
         svg.el("<g>")
         svg.el(
             f'<animateTransform attributeName="transform" type="translate" values="{value_attr}" '
-            f'keyTimes="{JITTER_TIMES}" calcMode="discrete" dur="2.8s" '
+            f'keyTimes="{times}" calcMode="discrete" dur="{num(roll.scale(2.8))}s" '
             f'begin="{num(-(row_index * 0.05 + phase))}s" repeatCount="indefinite"/>'
         )
         for day in row:
@@ -120,12 +138,12 @@ def _shifted_rows(svg: Svg, geom, columns, theme: dict, dx: float, color: str, o
         svg.el("</g>")
 
 
-def _main_rows(svg: Svg, geom, columns, theme: dict) -> None:
+def _main_rows(svg: Svg, geom, columns, theme: dict, roll: Roll, pattern: tuple[str, str]) -> None:
     for row_index, row in enumerate(_rows(columns)):
         if not row:
             continue
         svg.el("<g>")
-        svg.el(_jitter(-(row_index * 0.05)))
+        svg.el(_jitter(-(row_index * 0.05), roll, pattern))
         for day in row:
             x, y = geom.origin(day.week, day.weekday)
             svg.el(
@@ -143,7 +161,7 @@ def _main_rows(svg: Svg, geom, columns, theme: dict) -> None:
         svg.el("</g>")
 
 
-def _stable_commits(svg: Svg, geom, columns, theme: dict) -> None:
+def _stable_commits(svg: Svg, geom, columns, theme: dict, rx: float) -> None:
     for column in columns:
         for day in column:
             if day is None or not day.count:
@@ -160,17 +178,17 @@ def _stable_commits(svg: Svg, geom, columns, theme: dict) -> None:
                     fill=theme["levels"][day.level],
                     stroke=theme["active_stroke"],
                     sw=1.3,
-                    rx=2.2,
+                    rx=rx,
                 )
                 + "</g>"
             )
 
 
-def _slice(svg: Svg, geom, theme: dict) -> None:
+def _slice(svg: Svg, geom, theme: dict, roll: Roll) -> None:
     svg.el(
         f'<rect x="18" y="{num((geom.top + geom.bottom) / 2)}" width="{geom.width - 36}" height="2" '
         f'fill="{theme["magenta"]}" opacity="0">'
         f'<animate attributeName="opacity" values="0;0;0.75;0;0" keyTimes="0;0.64;0.68;0.74;1" '
-        f'dur="2.8s" repeatCount="indefinite"/>'
+        f'dur="{num(roll.scale(2.8))}s" repeatCount="indefinite"/>'
         f"</rect>"
     )

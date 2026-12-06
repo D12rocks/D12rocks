@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from .layout import FOOTER_Y, MONTH_Y, RULE_Y, TITLE_Y, Geom
+from .layout import FOOTER_Y, MISSION_Y, MONTH_Y, RULE_Y, TITLE_Y, Geom
 from .model import Stats, month_markers
+from .roll import Mission
 from .svg import Svg, num, rect, text
 
 
@@ -58,6 +59,7 @@ def draw_chrome(
     footer: str,
     legend: bool = True,
     show_days: bool = True,
+    mission: Mission | None = None,
 ) -> None:
     brackets(svg, geom.width, geom.height, theme["bracket"])
 
@@ -79,11 +81,12 @@ def draw_chrome(
         )
     )
     span_x = max(176, 40 + len(login) * 10)
+    identity = f"{mission.ship}  ·  {mission.stardate}" if mission else stats.span_label
     svg.el(
         text(
             span_x,
             TITLE_Y,
-            stats.span_label,
+            identity,
             fill=theme["muted"],
             size=10,
             spacing=1.1,
@@ -101,6 +104,29 @@ def draw_chrome(
             weight=650,
         )
     )
+    if mission:
+        svg.el(
+            text(
+                28,
+                MISSION_Y,
+                mission.banner,
+                fill=theme["muted"],
+                size=9,
+                spacing=0.4,
+            )
+        )
+        svg.el(
+            text(
+                geom.width - 28,
+                MISSION_Y,
+                mission.status,
+                fill=theme["accent"],
+                size=9,
+                anchor="end",
+                spacing=1.4,
+                weight=650,
+            )
+        )
     svg.el(
         f'<line x1="22" y1="{RULE_Y}" x2="{geom.width - 22}" y2="{RULE_Y}" '
         f'stroke="{theme["rule"]}" stroke-width="1"/>'

@@ -7,9 +7,14 @@ import random
 from .hud import add_background, draw_chrome
 from .layout import geom_for
 from .model import Calendar, footer_text
+from .roll import Roll, prepare
 from .svg import Svg, circle, esc, num, rect
 
-ALPHABET = "0123456789ABCDEF"
+ALPHABETS = {
+    "hex": "0123456789ABCDEF",
+    "bin": "01",
+    "sym": "{}[]<>/|+*#",
+}
 
 THEMES = {
     "dark": {
@@ -59,34 +64,35 @@ THEMES = {
 KICKER = "MATRIX RAIN"
 
 
-def render(calendar: Calendar, theme_name: str) -> str:
-    theme = THEMES[theme_name]
+def render(calendar: Calendar, theme_name: str, roll: Roll | None = None) -> str:
+    stats = calendar.stats()
+    theme, roll, mission = prepare(THEMES, "matrix", theme_name, roll, stats)
     geom = geom_for(calendar)
     columns = calendar.columns()
-    stats = calendar.stats()
     prefix = f"matrix-{theme_name}"
     svg = Svg()
     add_background(svg, prefix, theme, geom.width, geom.height)
     _clip(svg, prefix, geom)
     _quiet_cells(svg, geom, columns, theme)
-    _rain(svg, geom, columns, prefix, theme)
+    _rain(svg, geom, columns, prefix, theme, roll)
     _outlines(svg, geom, columns, theme)
-    _active_cells(svg, geom, columns, theme)
+    _active_cells(svg, geom, columns, theme, roll.cell_rx)
     draw_chrome(
         svg,
         theme,
         geom,
         login=calendar.login,
-        kicker=KICKER,
+        kicker=mission.kicker,
         stats=stats,
         columns=columns,
         footer=footer_text(stats),
+        mission=mission,
     )
     desc = (
-        f"Matrix rain over {calendar.login}'s GitHub contribution grid. "
-        f"{stats.total} commits stay lit while the rest of the year scrolls."
+        f"Quantum transmission for {calendar.login}. {mission.ship}, {mission.stardate}. "
+        f"{stats.total} packets, {stats.active_days} carriers lit."
     )
-    return svg.render(geom.width, geom.height, f"{calendar.login} matrix rain", desc)
+    return svg.render(geom.width, geom.height, f"{calendar.login} q-transmit", desc)
 
 
 def _clip(svg: Svg, prefix: str, geom) -> None:
@@ -128,7 +134,7 @@ def _outlines(svg: Svg, geom, columns, theme: dict) -> None:
             )
 
 
-def _active_cells(svg: Svg, geom, columns, theme: dict) -> None:
+def _active_cells(svg: Svg, geom, columns, theme: dict, rx: float) -> None:
     for column in columns:
         for day in column:
             if day is None or not day.count:
@@ -148,13 +154,13 @@ def _active_cells(svg: Svg, geom, columns, theme: dict) -> None:
                     fill=color,
                     stroke=theme["active_stroke"],
                     sw=1.1,
-                    rx=2.2,
+                    rx=rx,
                 )
                 + "</g>"
             )
 
 
-def _rain(svg: Svg, geom, columns, prefix: str, theme: dict) -> None:
+def _rain(svg: Svg, geom, columns, prefix: str, theme: dict, roll: Roll) -> None:
     step = 13.0
     window = geom.bottom - geom.top + 8
     count = int(window / step) + 3
@@ -167,10 +173,12 @@ def _rain(svg: Svg, geom, columns, prefix: str, theme: dict) -> None:
         if not present and week >= len(columns):
             continue
         cx = geom.left + week * geom.step_x + geom.step_x / 2
-        rng = random.Random(0xD12C0DE + week * 97)
-        hot = rng.random() < 0.14 or week % 9 == 0
-        glyphs = [None if rng.random() < 0.18 else rng.choice(ALPHABET) for _ in range(count)]
-        dur = 3.4 + (week * 17 % 40) / 10
+        rng = random.Random(roll.day.toordinal() * 1000 + week * 97)
+        alphabet = ALPHABETS[roll.alphabet]
+        stride = 6 + roll.voice * 2
+        hot = rng.random() < 0.14 or week % stride == 0
+        glyphs = [None if rng.random() < roll.matrix_gap else rng.choice(alphabet) for _ in range(count)]
+        dur = roll.scale(3.4 + (week * 17 % 40) / 10)
         begin = -((week * 0.37) % dur)
         svg.el("<g>")
         svg.el(
@@ -201,7 +209,7 @@ def _strip(svg: Svg, glyphs: list[str | None], x: float, y0: float, step: float,
             color = theme["rain_hot_dim"] if hot else theme["rain_dim"]
             opacity = 0.45 + 0.4 * shade
         tspans.append(
-            f'<tspan x="{num(x)}" y="{num(y0 + index * step)}" fill="{color}" opacity="{num(opacity)}">{glyph}</tspan>'
+            f'<tspan x="{num(x)}" y="{num(y0 + index * step)}" fill="{color}" opacity="{num(opacity)}">{esc(glyph)}</tspan>'
         )
     if not tspans:
         return

@@ -6,9 +6,10 @@ import re
 import unittest
 from datetime import date, timedelta
 
-from contrib_field import circuit, glitch, laser, matrix, sonar, spectrum, synapse, terminal
+from contrib_field import circuit, glitch, glyph, laser, matrix, sonar, spectrum, synapse, terminal, warp
 from contrib_field.fetch import calendar_from_json
 from contrib_field.model import Calendar, Day, select_nodes, streaks
+from contrib_field.roll import ANIMATIONS, roll_for
 from contrib_field.svg import assert_safe
 
 RENDERERS = (
@@ -20,6 +21,8 @@ RENDERERS = (
     laser.render,
     spectrum.render,
     glitch.render,
+    warp.render,
+    glyph.render,
 )
 
 
@@ -122,6 +125,23 @@ class SvgTests(unittest.TestCase):
         calendar = make_year(active, weeks=53)
         for render in RENDERERS:
             assert_safe(render(calendar, "dark"))
+
+    def test_mission_changes_with_the_date_and_stays_put(self):
+        calendar = make_year({"2026-01-10": 2, "2026-02-02": 5})
+        first = roll_for(date(2026, 3, 1))
+        second = roll_for(date(2026, 7, 19))
+        again = roll_for(date(2026, 3, 1))
+        self.assertEqual(first.ship, again.ship)
+        self.assertEqual(first.stardate, again.stardate)
+        self.assertNotEqual((first.ship, first.hue, first.featured), (second.ship, second.hue, second.featured))
+        self.assertIn(first.featured, ANIMATIONS)
+        left = circuit.render(calendar, "dark", first)
+        right = circuit.render(calendar, "dark", second)
+        same = circuit.render(calendar, "dark", again)
+        self.assertNotEqual(left, right)
+        self.assertEqual(left, same)
+        self.assertIn(first.stardate, left)
+        self.assertIn(first.ship, left)
 
     def test_empty_calendar_still_animates(self):
         calendar = make_year({}, weeks=8)

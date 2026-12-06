@@ -7,6 +7,7 @@ import math
 from .hud import add_background, draw_chrome
 from .layout import geom_for
 from .model import Calendar, Day, footer_text, select_nodes
+from .roll import Roll, prepare
 from .svg import Svg, circle, esc, fade, motion, num
 
 THEMES = {
@@ -55,36 +56,37 @@ THEMES = {
 KICKER = "SYNAPSE MAP"
 
 
-def render(calendar: Calendar, theme_name: str) -> str:
-    theme = THEMES[theme_name]
+def render(calendar: Calendar, theme_name: str, roll: Roll | None = None) -> str:
+    stats = calendar.stats()
+    theme, roll, mission = prepare(THEMES, "synapse", theme_name, roll, stats)
     geom = geom_for(calendar)
     columns = calendar.columns()
-    stats = calendar.stats()
-    nodes = select_nodes(calendar.days, limit=16)
+    nodes = select_nodes(calendar.days, limit=roll.node_limit)
     node_dates = {day.date for day in nodes}
     svg = Svg()
     add_background(svg, f"synapse-{theme_name}", theme, geom.width, geom.height)
     _mesh(svg, geom, theme)
-    edges = _edges(geom, nodes)
+    edges = _edges(geom, nodes, roll.bend)
     _draw_edges(svg, edges, theme)
     _dots(svg, geom, columns, theme, node_dates)
     _neurons(svg, geom, nodes, theme)
-    _spikes(svg, edges, theme)
+    _spikes(svg, edges, theme, roll)
     draw_chrome(
         svg,
         theme,
         geom,
         login=calendar.login,
-        kicker=KICKER,
+        kicker=mission.kicker,
         stats=stats,
         columns=columns,
         footer=footer_text(stats),
+        mission=mission,
     )
     desc = (
-        f"Neural map of {calendar.login}'s GitHub contributions. "
-        f"{stats.total} spikes across {stats.active_days} days."
+        f"Hive mind of {calendar.login}. {mission.ship}, {mission.stardate}. "
+        f"{stats.total} spikes across {stats.active_days} neurons."
     )
-    return svg.render(geom.width, geom.height, f"{calendar.login} synapse map", desc)
+    return svg.render(geom.width, geom.height, f"{calendar.login} hive mind", desc)
 
 
 def _mesh(svg: Svg, geom, theme: dict) -> None:
@@ -108,7 +110,7 @@ def _curve(p1: tuple[float, float], p2: tuple[float, float], bend: float) -> tup
     return path, length
 
 
-def _edges(geom, nodes: list[Day]) -> list[tuple[str, float]]:
+def _edges(geom, nodes: list[Day], bend: float) -> list[tuple[str, float]]:
     if not nodes:
         y = geom.row_center(3)
         path = f"M {num(geom.left)} {num(y)} L {num(geom.grid_right)} {num(y)}"
@@ -118,8 +120,8 @@ def _edges(geom, nodes: list[Day]) -> list[tuple[str, float]]:
     points.append((geom.grid_right, points[-1][1]))
     edges = []
     for index in range(len(points) - 1):
-        bend = 26 if index % 2 == 0 else -26
-        edges.append(_curve(points[index], points[index + 1], bend))
+        signed = bend if index % 2 == 0 else -bend
+        edges.append(_curve(points[index], points[index + 1], signed))
     return edges
 
 
@@ -172,9 +174,9 @@ def _neurons(svg: Svg, geom, nodes: list[Day], theme: dict) -> None:
         )
 
 
-def _spikes(svg: Svg, edges: list[tuple[str, float]], theme: dict) -> None:
+def _spikes(svg: Svg, edges: list[tuple[str, float]], theme: dict, roll: Roll) -> None:
     for path, length in edges:
-        dur = max(1.7, length / 95)
+        dur = roll.scale(max(1.7, length / 95))
         for slot, radius, color, values in (
             (0.0, 2.15, theme["signal"], "0;1;1;0"),
             (dur * 0.5, 3.4, theme["signal_soft"], "0;0.45;0.45;0"),
