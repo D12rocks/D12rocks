@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from contrib_field import circuit, glitch, glyph, laser, matrix, sonar, spectrum, synapse, terminal, warp
 from contrib_field.fetch import calendar_from_json
 from contrib_field.model import Calendar, Day, select_nodes, streaks
-from contrib_field.roll import ANIMATIONS, roll_for
+from contrib_field.roll import ANIMATIONS, featured_on, roll_for
 from contrib_field.svg import assert_safe
 
 RENDERERS = (
@@ -125,6 +125,28 @@ class SvgTests(unittest.TestCase):
         calendar = make_year(active, weeks=53)
         for render in RENDERERS:
             assert_safe(render(calendar, "dark"))
+
+    def test_ten_day_cycle_shows_each_system_once(self):
+        epoch = date(1970, 1, 1)
+        start = date(2026, 12, 6)
+        offset = (start - epoch).days % 10
+        cycle_start = start - timedelta(days=offset)
+        cycle = [featured_on(cycle_start + timedelta(days=i)) for i in range(10)]
+        nxt = [featured_on(cycle_start + timedelta(days=10 + i)) for i in range(10)]
+        self.assertEqual(set(cycle), set(ANIMATIONS))
+        self.assertEqual(set(nxt), set(ANIMATIONS))
+        self.assertNotEqual(cycle[-1], nxt[0])
+        span = [featured_on(start + timedelta(days=i)) for i in range(40)]
+        self.assertTrue(all(left != right for left, right in zip(span, span[1:])))
+        self.assertEqual(featured_on(start), roll_for(start).featured)
+
+    def test_mission_identity_is_independent_of_the_lineup(self):
+        march = roll_for(date(2026, 3, 1))
+        december = roll_for(date(2026, 12, 6))
+        self.assertEqual(march.ship, "CSS HADRIAN")
+        self.assertEqual(march.hue, 28)
+        self.assertEqual(december.ship, "CSS OSIRIS")
+        self.assertEqual(december.stardate, "SD 26340.6")
 
     def test_mission_changes_with_the_date_and_stays_put(self):
         calendar = make_year({"2026-01-10": 2, "2026-02-02": 5})

@@ -14,7 +14,6 @@ Examples:
 from __future__ import annotations
 
 import argparse
-import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -79,27 +78,22 @@ def main() -> int:
         print(f"wrote {args.dump}")
 
     selected = {name.strip() for name in args.only.split(",") if name.strip()}
+    # The profile shows one frame. Default runs write only that day's featured pair.
+    targets = selected or {roll.featured}
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
     for name, render in RENDERERS:
-        if selected and name not in selected:
+        if name not in targets:
             continue
         for theme in THEMES:
             svg = render(calendar, theme, roll)
             assert_safe(svg)
-            path = out_dir / f"{name}-{theme}.svg"
+            filename = f"featured-{theme}.svg" if not selected else f"{name}-{theme}.svg"
+            path = out_dir / filename
             path.write_text(svg, encoding="utf-8")
             written.append(path)
-            print(f"  {path.name:24} {path.stat().st_size:7} bytes")
-    if not selected or roll.featured in selected:
-        for theme in THEMES:
-            source_svg = out_dir / f"{roll.featured}-{theme}.svg"
-            if source_svg.exists():
-                featured = out_dir / f"featured-{theme}.svg"
-                shutil.copyfile(source_svg, featured)
-                written.append(featured)
-                print(f"  {featured.name:24} {featured.stat().st_size:7} bytes  <- {roll.featured}")
+            print(f"  {path.name:24} {path.stat().st_size:7} bytes  <- {name}")
     if not written:
         print("error: nothing generated", file=sys.stderr)
         return 1
