@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from contrib_field import circuit, matrix, sonar, synapse, terminal
+from contrib_field import circuit, glitch, laser, matrix, sonar, spectrum, synapse, terminal
 from contrib_field.fetch import FetchError, dump_calendar, load_calendar
 from contrib_field.svg import assert_safe
 
@@ -29,6 +29,9 @@ RENDERERS = (
     ("sonar", sonar.render),
     ("synapse", synapse.render),
     ("terminal", terminal.render),
+    ("laser", laser.render),
+    ("spectrum", spectrum.render),
+    ("glitch", glitch.render),
 )
 THEMES = ("dark", "light")
 

@@ -46,7 +46,7 @@
 
 ### 📈 My GitHub Stats
 
-Five live readings of the last year of commits — regenerated daily.
+Eight live readings of the last year of commits — regenerated daily.
 
 <p align="center">
   <picture>
@@ -81,6 +81,27 @@ Five live readings of the last year of commits — regenerated daily.
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/terminal-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/terminal-light.svg" />
     <img alt="Terminal boot sequence typing Dhruv's contribution stats and compiling the grid" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/terminal-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/laser-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/laser-light.svg" />
+    <img alt="Laser lock acquiring Dhruv's commit days one target at a time" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/laser-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/spectrum-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/spectrum-light.svg" />
+    <img alt="Spectrum analyzer of Dhruv's GitHub contributions, one bar per week" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/spectrum-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-light.svg" />
+    <img alt="Glitch field: Dhruv's contribution grid tears and the commit days lock back in" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-dark.svg" />
   </picture>
 </p>
 

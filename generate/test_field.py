@@ -6,12 +6,21 @@ import re
 import unittest
 from datetime import date, timedelta
 
-from contrib_field import circuit, matrix, sonar, synapse, terminal
+from contrib_field import circuit, glitch, laser, matrix, sonar, spectrum, synapse, terminal
 from contrib_field.fetch import calendar_from_json
 from contrib_field.model import Calendar, Day, select_nodes, streaks
 from contrib_field.svg import assert_safe
 
-RENDERERS = (circuit.render, matrix.render, sonar.render, synapse.render, terminal.render)
+RENDERERS = (
+    circuit.render,
+    matrix.render,
+    sonar.render,
+    synapse.render,
+    terminal.render,
+    laser.render,
+    spectrum.render,
+    glitch.render,
+)
 
 
 def _sunday_weekday(when: date) -> int:

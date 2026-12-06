@@ -57,6 +57,7 @@ def draw_chrome(
     columns,
     footer: str,
     legend: bool = True,
+    show_days: bool = True,
 ) -> None:
     brackets(svg, geom.width, geom.height, theme["bracket"])
 
@@ -111,19 +112,20 @@ def draw_chrome(
             continue
         svg.el(text(x, MONTH_Y, label, fill=theme["muted"], size=9, spacing=0.8))
 
-    for weekday, label in ((1, "MON"), (3, "WED"), (5, "FRI")):
-        y = geom.row_center(weekday)
-        svg.el(
-            text(
-                geom.left - 12,
-                y,
-                label,
-                fill=theme["muted"],
-                size=8,
-                anchor="end",
-                spacing=0.6,
+    if show_days:
+        for weekday, label in ((1, "MON"), (3, "WED"), (5, "FRI")):
+            y = geom.row_center(weekday)
+            svg.el(
+                text(
+                    geom.left - 12,
+                    y,
+                    label,
+                    fill=theme["muted"],
+                    size=8,
+                    anchor="end",
+                    spacing=0.6,
+                )
             )
-        )
 
     svg.el(
         text(
