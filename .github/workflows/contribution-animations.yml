@@ -4,7 +4,8 @@ name: Contribution animations
 # and publishes them on the `output` branch, leaving main history free of
 # generated images. Each run is seeded by the UTC date, so the mission
 # (ship, sector, palette, pace, featured reading) changes every day and
-# repeats if the job is dispatched again the same day.
+# repeats if the job is dispatched again the same day. The profile shows
+# only featured-dark.svg and featured-light.svg; the job writes that pair.
 
 on:
   schedule:

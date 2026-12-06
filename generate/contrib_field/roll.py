@@ -234,17 +234,44 @@ class Roll:
         )
 
 
+def _raw_cycle(cycle: int) -> list[str]:
+    order = list(ANIMATIONS)
+    random.Random(cycle).shuffle(order)
+    return order
+
+
+def cycle_order(cycle: int) -> list[str]:
+    """One permutation of the ten systems for a 10-day block.
+
+    If this block would open on the same system the previous block closed on,
+    the first two days swap so the lineup never repeats overnight.
+    """
+    order = _raw_cycle(cycle)
+    if cycle > 0 and order[0] == _raw_cycle(cycle - 1)[-1]:
+        order[0], order[1] = order[1], order[0]
+    return order
+
+
+def featured_on(day: date) -> str:
+    """System for this UTC date. Each system appears once per 10-day cycle."""
+    days = (day - date(1970, 1, 1)).days
+    return cycle_order(days // 10)[days % 10]
+
+
 def roll_for(day: date | None = None) -> Roll:
     day = day or date.today()
     rng = random.Random(day.toordinal() * 17 + 12)
     picked = rng.sample(NAMES, 4)
     ship_name, sector_name, system_name, ai_name = picked
     doy = day.timetuple().tm_yday
+    hue = HUES[rng.randrange(len(HUES))]
+    speed = round(rng.uniform(0.82, 1.22), 2)
+    rng.randrange(len(ANIMATIONS))  # old featured draw; lineup no longer uses this stream
     return Roll(
         day=day,
-        hue=HUES[rng.randrange(len(HUES))],
-        speed=round(rng.uniform(0.82, 1.22), 2),
-        featured=ANIMATIONS[rng.randrange(len(ANIMATIONS))],
+        hue=hue,
+        speed=speed,
+        featured=featured_on(day),
         direction=rng.choice((1, -1)),
         packets=rng.choice((2, 3, 4)),
         node_limit=rng.choice((12, 16, 18)),
