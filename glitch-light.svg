@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks wormhole</title>
-<desc>Wormhole shear for D12rocks. CSS OSIRIS, SD 26340.6. 8 anchors hold the tunnel.</desc>
+<desc>Wormhole shear for D12rocks. CSS OSIRIS, SD 26340.6. 9 anchors hold the tunnel.</desc>
 <defs>
 <radialGradient id="glitch-light-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#fafafa"/><stop offset="100%" stop-color="#f0ecf1"/></radialGradient>
 </defs>
@@ -833,7 +833,7 @@
 <rect x="796.67" y="76.9" width="12.21" height="12.21" rx="2" fill="#f5f4f5" stroke="#d8d4d8" stroke-width="0.7"/>
 <rect x="811.88" y="76.9" width="12.21" height="12.21" rx="2" fill="#f5f4f5" stroke="#d8d4d8" stroke-width="0.7"/>
 <rect x="827.08" y="76.9" width="12.21" height="12.21" rx="2" fill="#f5f4f5" stroke="#d8d4d8" stroke-width="0.7"/>
-<rect x="842.29" y="76.9" width="12.21" height="12.21" rx="2" fill="#f5f4f5" stroke="#d8d4d8" stroke-width="0.7"/>
+<rect x="842.29" y="76.9" width="12.21" height="12.21" rx="2" fill="#5a525b" stroke="#1b181b" stroke-width="0.7"/>
 </g>
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-8 0;7 0;-3 0;0 0" keyTimes="0;0.48;0.54;0.62;0.74;1" calcMode="discrete" dur="3.28s" begin="-0.05s" repeatCount="indefinite"/>
@@ -1173,6 +1173,7 @@
 <g><title>2026-09-27 · 2 contributions</title><rect x="690.22" y="76.9" width="12.21" height="12.21" rx="3.5" fill="#5a525b" stroke="#1b181b" stroke-width="1.3"/></g>
 <g><title>2026-09-28 · 25 contributions</title><rect x="690.22" y="94.9" width="12.21" height="12.21" rx="3.5" fill="#1b181b" stroke="#1b181b" stroke-width="1.3"/></g>
 <g><title>2026-10-03 · 1 contribution</title><rect x="690.22" y="184.9" width="12.21" height="12.21" rx="3.5" fill="#a9a1aa" stroke="#1b181b" stroke-width="1.3"/></g>
+<g><title>2026-12-06 · 2 contributions</title><rect x="842.29" y="76.9" width="12.21" height="12.21" rx="3.5" fill="#5a525b" stroke="#1b181b" stroke-width="1.3"/></g>
 <rect x="18" y="137" width="844" height="2" fill="#db7927" opacity="0"><animate attributeName="opacity" values="0;0;0.75;0;0" keyTimes="0;0.64;0.68;0.74;1" dur="3.28s" repeatCount="indefinite"/></rect>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#1d0e90" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 864 27 V 16 H 853" fill="none" stroke="#1d0e90" stroke-width="1.25" stroke-linecap="square"/>
@@ -1182,7 +1183,7 @@
 <text x="38" y="22" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">D12ROCKS</text>
 <text x="176" y="22" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">CSS OSIRIS  ·  SD 26340.6</text>
 <text x="852" y="22" fill="#1b181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.8" font-weight="650">WORMHOLE</text>
-<text x="28" y="40" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  8 anchors hold the mouth</text>
+<text x="28" y="40" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  9 anchors hold the mouth</text>
 <text x="852" y="40" fill="#1b181b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="end" dominant-baseline="middle" letter-spacing="1.4" font-weight="650">ANCHORED</text>
 <line x1="22" y1="52.0" x2="858" y2="52.0" stroke="#e7e4e7" stroke-width="1"/>
 <text x="57.6" y="64" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">DEC</text>
@@ -1200,7 +1201,7 @@
 <text x="38" y="101" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">MON</text>
 <text x="38" y="137" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">WED</text>
 <text x="38" y="173" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">FRI</text>
-<text x="28" y="220" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#f5f4f5"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#d8d4d8"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#a9a1aa"/>

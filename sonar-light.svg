@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks deep scan</title>
-<desc>Deep-space scan for D12rocks. CSS OSIRIS, SD 26340.6. 8 contacts, peak 25 ON SEP 28.</desc>
+<desc>Deep-space scan for D12rocks. CSS OSIRIS, SD 26340.6. 9 contacts, peak 25 ON SEP 28.</desc>
 <defs>
 <radialGradient id="sonar-light-bg" cx="8%" cy="55%" r="95%"><stop offset="0%" stop-color="#f7f7fd"/><stop offset="100%" stop-color="#dbd7f2"/></radialGradient>
 <linearGradient id="sonar-light-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b03a1" stop-opacity="0"/><stop offset="0.55" stop-color="#2b03a1" stop-opacity="0.04"/><stop offset="0.86" stop-color="#2b03a1" stop-opacity="0.14"/><stop offset="1" stop-color="#1d0e90" stop-opacity="0.38"/></linearGradient>
@@ -380,7 +380,7 @@
 <g><rect x="827.08" y="148.9" width="12.21" height="12.21" rx="3.5" fill="#d8d3ee" stroke="#b1a9d6" stroke-width="0.7"/></g>
 <g><rect x="827.08" y="166.9" width="12.21" height="12.21" rx="3.5" fill="#d8d3ee" stroke="#b1a9d6" stroke-width="0.7"/></g>
 <g><rect x="827.08" y="184.9" width="12.21" height="12.21" rx="3.5" fill="#d8d3ee" stroke="#b1a9d6" stroke-width="0.7"/></g>
-<g><rect x="842.29" y="76.9" width="12.21" height="12.21" rx="3.5" fill="#d8d3ee" stroke="#b1a9d6" stroke-width="0.7"/></g>
+<g><title>2026-12-06 · 2 contributions</title><rect x="842.29" y="76.9" width="12.21" height="12.21" rx="3.5" fill="#9fc20c" stroke="#6c7c12" stroke-width="1.15"/></g>
 <g clip-path="url(#sonar-light-clip)">
 <g><animateTransform attributeName="transform" type="translate" from="34 74" to="986 74" dur="10.53s" repeatCount="indefinite"/><rect x="-118" y="0" width="118" height="126" fill="url(#sonar-light-beam)"/><rect x="-0.4" y="0" width="1.5" height="126" fill="#1d0e90" opacity="0.9"/></g></g>
 <circle cx="483.42" cy="137" r="5.13" fill="none" stroke="#9fc20c" stroke-width="1.7" opacity="0"><animate attributeName="r" values="5.13;5.13;18.13;18.13" keyTimes="0;0.14;0.36;1" dur="10.53s" begin="3.08s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.14;0.22;0.48;1" dur="10.53s" begin="3.08s" repeatCount="indefinite"/></circle>
@@ -399,6 +399,8 @@
 <circle cx="696.32" cy="101" r="2.3" fill="#9fc20c" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.15;0.22;0.36;1" dur="10.53s" begin="5.43s" repeatCount="indefinite"/></circle>
 <circle cx="696.32" cy="191" r="5.13" fill="none" stroke="#9fc20c" stroke-width="1.7" opacity="0"><animate attributeName="r" values="5.13;5.13;18.13;18.13" keyTimes="0;0.14;0.36;1" dur="10.53s" begin="5.43s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.14;0.22;0.48;1" dur="10.53s" begin="5.43s" repeatCount="indefinite"/></circle>
 <circle cx="696.32" cy="191" r="2.3" fill="#9fc20c" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.15;0.22;0.36;1" dur="10.53s" begin="5.43s" repeatCount="indefinite"/></circle>
+<circle cx="848.4" cy="83" r="5.13" fill="none" stroke="#9fc20c" stroke-width="1.7" opacity="0"><animate attributeName="r" values="5.13;5.13;18.13;18.13" keyTimes="0;0.14;0.36;1" dur="10.53s" begin="7.11s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.14;0.22;0.48;1" dur="10.53s" begin="7.11s" repeatCount="indefinite"/></circle>
+<circle cx="848.4" cy="83" r="2.3" fill="#9fc20c" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.15;0.22;0.36;1" dur="10.53s" begin="7.11s" repeatCount="indefinite"/></circle>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#1d0e90" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 864 27 V 16 H 853" fill="none" stroke="#1d0e90" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 16 211 V 222 H 27" fill="none" stroke="#1d0e90" stroke-width="1.25" stroke-linecap="square"/>
@@ -425,7 +427,7 @@
 <text x="38" y="101" fill="#3f6f7d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">MON</text>
 <text x="38" y="137" fill="#3f6f7d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">WED</text>
 <text x="38" y="173" fill="#3f6f7d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">FRI</text>
-<text x="28" y="220" fill="#3f6f7d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#3f6f7d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#d8d3ee"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#c5fd74"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#b3f916"/>

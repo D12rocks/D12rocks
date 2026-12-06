@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks hive mind</title>
-<desc>Hive mind of D12rocks. CSS OSIRIS, SD 26340.6. 50 spikes across 8 neurons.</desc>
+<desc>Hive mind of D12rocks. CSS OSIRIS, SD 26340.6. 52 spikes across 9 neurons.</desc>
 <defs>
 <radialGradient id="synapse-dark-bg" cx="70%" cy="20%" r="95%"><stop offset="0%" stop-color="#3a142e"/><stop offset="100%" stop-color="#0f060d"/></radialGradient>
 </defs>
@@ -30,8 +30,10 @@
 <path d="M 696.32 83 Q 703.16 92 696.32 101" fill="none" stroke="#f97997" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
 <path d="M 696.32 101 Q 670.32 146 696.32 191" fill="none" stroke="#af1c38" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
 <path d="M 696.32 101 Q 670.32 146 696.32 191" fill="none" stroke="#f97997" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
-<path d="M 696.32 191 Q 776.16 165 856 191" fill="none" stroke="#af1c38" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
-<path d="M 696.32 191 Q 776.16 165 856 191" fill="none" stroke="#f97997" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
+<path d="M 696.32 191 Q 757.3 115.8 848.4 83" fill="none" stroke="#af1c38" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+<path d="M 696.32 191 Q 757.3 115.8 848.4 83" fill="none" stroke="#f97997" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
+<path d="M 848.4 83 Q 852.2 85.89 856 83" fill="none" stroke="#af1c38" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+<path d="M 848.4 83 Q 852.2 85.89 856 83" fill="none" stroke="#f97997" stroke-width="1.25" stroke-linecap="round" opacity="0.9"/>
 <circle cx="57.6" cy="83" r="1.35" fill="#522a46"/>
 <circle cx="57.6" cy="101" r="1.35" fill="#522a46"/>
 <circle cx="57.6" cy="119" r="1.35" fill="#522a46"/>
@@ -388,7 +390,6 @@
 <circle cx="833.19" cy="155" r="1.35" fill="#522a46"/>
 <circle cx="833.19" cy="173" r="1.35" fill="#522a46"/>
 <circle cx="833.19" cy="191" r="1.35" fill="#522a46"/>
-<circle cx="848.4" cy="83" r="1.35" fill="#522a46"/>
 <g><title>2026-06-24 · 3 contributions</title>
 <circle cx="483.42" cy="137" r="13.29" fill="#fff4f7" opacity="0.16"/>
 <circle cx="483.42" cy="137" r="6.29" fill="#fff4f7"/>
@@ -429,6 +430,11 @@
 <circle cx="696.32" cy="191" r="5.24" fill="#ef466d"/>
 <circle cx="696.32" cy="191" r="1.99" fill="#faf8fc" opacity="0.92"/>
 <circle cx="696.32" cy="191" r="5.24" fill="none" stroke="#ef466d" stroke-width="1" opacity="0"><animate attributeName="r" values="5.24;18.24" dur="2.8s" begin="2.59s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.8s" begin="2.59s" repeatCount="indefinite"/></circle></g>
+<g><title>2026-12-06 · 2 contributions</title>
+<circle cx="848.4" cy="83" r="12.84" fill="#fed0de" opacity="0.16"/>
+<circle cx="848.4" cy="83" r="5.84" fill="#fed0de"/>
+<circle cx="848.4" cy="83" r="2.22" fill="#faf8fc" opacity="0.92"/>
+<circle cx="848.4" cy="83" r="5.84" fill="none" stroke="#fed0de" stroke-width="1" opacity="0"><animate attributeName="r" values="5.84;18.84" dur="2.8s" begin="2.96s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2.8s" begin="2.96s" repeatCount="indefinite"/></circle></g>
 <circle r="2.15" fill="#faf8fc" opacity="0"><animateMotion dur="5.34s" repeatCount="indefinite" path="M 50 137 Q 266.71 111 483.42 137"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="5.34s" repeatCount="indefinite"/></circle>
 <circle r="3.4" fill="#6967f9" opacity="0"><animateMotion dur="5.34s" repeatCount="indefinite" path="M 50 137 Q 266.71 111 483.42 137" begin="-2.67s"/><animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.12;0.78;1" dur="5.34s" repeatCount="indefinite" begin="-2.67s"/></circle>
 <circle r="2.15" fill="#faf8fc" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 483.42 137 Q 476.58 146 483.42 155"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite"/></circle>
@@ -445,8 +451,10 @@
 <circle r="3.4" fill="#6967f9" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 696.32 83 Q 703.16 92 696.32 101" begin="-0.99s"/><animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite" begin="-0.99s"/></circle>
 <circle r="2.15" fill="#faf8fc" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 696.32 101 Q 670.32 146 696.32 191"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite"/></circle>
 <circle r="3.4" fill="#6967f9" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 696.32 101 Q 670.32 146 696.32 191" begin="-0.99s"/><animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite" begin="-0.99s"/></circle>
-<circle r="2.15" fill="#faf8fc" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 696.32 191 Q 776.16 165 856 191"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite"/></circle>
-<circle r="3.4" fill="#6967f9" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 696.32 191 Q 776.16 165 856 191" begin="-0.99s"/><animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite" begin="-0.99s"/></circle>
+<circle r="2.15" fill="#faf8fc" opacity="0"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 696.32 191 Q 757.3 115.8 848.4 83"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="2.3s" repeatCount="indefinite"/></circle>
+<circle r="3.4" fill="#6967f9" opacity="0"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 696.32 191 Q 757.3 115.8 848.4 83" begin="-1.15s"/><animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.12;0.78;1" dur="2.3s" repeatCount="indefinite" begin="-1.15s"/></circle>
+<circle r="2.15" fill="#faf8fc" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 848.4 83 Q 852.2 85.89 856 83"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite"/></circle>
+<circle r="3.4" fill="#6967f9" opacity="0"><animateMotion dur="1.99s" repeatCount="indefinite" path="M 848.4 83 Q 852.2 85.89 856 83" begin="-0.99s"/><animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.12;0.78;1" dur="1.99s" repeatCount="indefinite" begin="-0.99s"/></circle>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#fcabbf" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 864 27 V 16 H 853" fill="none" stroke="#fcabbf" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 16 211 V 222 H 27" fill="none" stroke="#fcabbf" stroke-width="1.25" stroke-linecap="square"/>
@@ -455,7 +463,7 @@
 <text x="38" y="22" fill="#fae8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">D12ROCKS</text>
 <text x="176" y="22" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">CSS OSIRIS  ·  SD 26340.6</text>
 <text x="852" y="22" fill="#f97997" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.8" font-weight="650">HIVE MIND</text>
-<text x="28" y="40" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  50 spikes in the hive</text>
+<text x="28" y="40" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  52 spikes in the hive</text>
 <text x="852" y="40" fill="#f97997" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="end" dominant-baseline="middle" letter-spacing="1.4" font-weight="650">DREAMING</text>
 <line x1="22" y1="52.0" x2="858" y2="52.0" stroke="#421d37" stroke-width="1"/>
 <text x="57.6" y="64" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">DEC</text>
@@ -473,7 +481,7 @@
 <text x="38" y="101" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">MON</text>
 <text x="38" y="137" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">WED</text>
 <text x="38" y="173" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">FRI</text>
-<text x="28" y="220" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#c4b5d0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#281322"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#ce2283"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#ef466d"/>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks deep signal</title>
-<desc>Deep-space signal for D12rocks. CSS OSIRIS, SD 26340.6. 50 on the carrier, peak 25 ON SEP 28.</desc>
+<desc>Deep-space signal for D12rocks. CSS OSIRIS, SD 26340.6. 52 on the carrier, peak 25 ON SEP 28.</desc>
 <defs>
 <radialGradient id="spectrum-light-bg" cx="50%" cy="100%" r="95%"><stop offset="0%" stop-color="#fbfff8"/><stop offset="100%" stop-color="#e5f6d9"/></radialGradient>
 <linearGradient id="spectrum-light-head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c7c12" stop-opacity="0"/><stop offset="1" stop-color="#6c7c12" stop-opacity="0.55"/></linearGradient><clipPath id="spectrum-light-clip"><rect x="50" y="82" width="806" height="116"/></clipPath>
@@ -67,7 +67,7 @@
 <rect x="797.45" y="190" width="10.65" height="4" rx="1.4" fill="#d9f3c8"><animate attributeName="y" values="190;187;190" dur="1.72s" begin="-0.97s" repeatCount="indefinite"/><animate attributeName="height" values="4;7;4" dur="1.72s" begin="-0.97s" repeatCount="indefinite"/></rect>
 <rect x="812.66" y="190" width="10.65" height="4" rx="1.4" fill="#d9f3c8"><animate attributeName="y" values="190;187;190" dur="1.86s" begin="-0.78s" repeatCount="indefinite"/><animate attributeName="height" values="4;7;4" dur="1.86s" begin="-0.78s" repeatCount="indefinite"/></rect>
 <rect x="827.87" y="190" width="10.65" height="4" rx="1.4" fill="#d9f3c8"><animate attributeName="y" values="190;187;190" dur="2s" begin="-0.59s" repeatCount="indefinite"/><animate attributeName="height" values="4;7;4" dur="2s" begin="-0.59s" repeatCount="indefinite"/></rect>
-<rect x="843.07" y="190" width="10.65" height="4" rx="1.4" fill="#d9f3c8"><animate attributeName="y" values="190;187;190" dur="2.14s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="height" values="4;7;4" dur="2.14s" begin="-0.4s" repeatCount="indefinite"/></rect>
+<rect x="843.07" y="152.07" width="10.65" height="41.93" rx="1.4" fill="#79f50b"><animate attributeName="y" values="152.07;147.07;152.07" dur="2.14s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="height" values="41.93;46.93;41.93" dur="2.14s" begin="-0.4s" repeatCount="indefinite"/></rect>
 <g clip-path="url(#spectrum-light-clip)">
 <g><animateTransform attributeName="transform" type="translate" from="22 82" to="864 82" dur="9.36s" repeatCount="indefinite"/><rect x="-24" y="0" width="24" height="112" fill="url(#spectrum-light-head)"/><rect x="0" y="0" width="1.4" height="112" fill="#6c7c12" opacity="0.85"/></g></g>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#7bb409" stroke-width="1.25" stroke-linecap="square"/>
@@ -78,7 +78,7 @@
 <text x="38" y="22" fill="#3f2a0a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">D12ROCKS</text>
 <text x="176" y="22" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">CSS OSIRIS  ·  SD 26340.6</text>
 <text x="852" y="22" fill="#7bb409" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.8" font-weight="650">DEEP SIGNAL</text>
-<text x="28" y="40" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  50 on the carrier</text>
+<text x="28" y="40" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  52 on the carrier</text>
 <text x="852" y="40" fill="#7bb409" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="end" dominant-baseline="middle" letter-spacing="1.4" font-weight="650">RECEIVING</text>
 <line x1="22" y1="52.0" x2="858" y2="52.0" stroke="#d5f0c0" stroke-width="1"/>
 <text x="57.6" y="64" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">DEC</text>
@@ -93,7 +93,7 @@
 <text x="650.7" y="64" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">SEP</text>
 <text x="711.53" y="64" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">OCT</text>
 <text x="772.36" y="64" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">NOV</text>
-<text x="28" y="220" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#8a6a32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#d9f3c8"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#c5fd74"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#79f50b"/>

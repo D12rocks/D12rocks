@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks q-transmit</title>
-<desc>Quantum transmission for D12rocks. CSS OSIRIS, SD 26340.6. 50 packets, 8 carriers lit.</desc>
+<desc>Quantum transmission for D12rocks. CSS OSIRIS, SD 26340.6. 52 packets, 9 carriers lit.</desc>
 <defs>
 <radialGradient id="matrix-light-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#fbfefe"/><stop offset="100%" stop-color="#e5f0f2"/></radialGradient>
 <clipPath id="matrix-light-clip"><rect x="48" y="72" width="810" height="130" rx="4"/></clipPath>
@@ -364,7 +364,6 @@
 <rect x="827.08" y="148.9" width="12.21" height="12.21" rx="2" fill="#e4eef0"/>
 <rect x="827.08" y="166.9" width="12.21" height="12.21" rx="2" fill="#e4eef0"/>
 <rect x="827.08" y="184.9" width="12.21" height="12.21" rx="2" fill="#e4eef0"/>
-<rect x="842.29" y="76.9" width="12.21" height="12.21" rx="2" fill="#e4eef0"/>
 <g clip-path="url(#matrix-light-clip)">
 <g>
 <animateTransform attributeName="transform" type="translate" from="0 0" to="0 169" dur="3.98s" begin="0s" repeatCount="indefinite"/>
@@ -988,7 +987,6 @@
 <rect x="827.08" y="148.9" width="12.21" height="12.21" rx="2" fill="none" stroke="#b7cad4" stroke-width="0.7" opacity="0.9"/>
 <rect x="827.08" y="166.9" width="12.21" height="12.21" rx="2" fill="none" stroke="#b7cad4" stroke-width="0.7" opacity="0.9"/>
 <rect x="827.08" y="184.9" width="12.21" height="12.21" rx="2" fill="none" stroke="#b7cad4" stroke-width="0.7" opacity="0.9"/>
-<rect x="842.29" y="76.9" width="12.21" height="12.21" rx="2" fill="none" stroke="#b7cad4" stroke-width="0.7" opacity="0.9"/>
 <circle cx="483.42" cy="137" r="9.52" fill="#05212e" opacity="0.28"/>
 <g><title>2026-06-24 · 3 contributions</title><rect x="477.31" y="130.9" width="12.21" height="12.21" rx="3.5" fill="#05212e" stroke="#05212e" stroke-width="1.1"/></g>
 <circle cx="483.42" cy="155" r="9.52" fill="#4ab7de" opacity="0.28"/>
@@ -1005,6 +1003,8 @@
 <g><title>2026-09-28 · 25 contributions</title><rect x="690.22" y="94.9" width="12.21" height="12.21" rx="3.5" fill="#05212e" stroke="#05212e" stroke-width="1.1"/></g>
 <circle cx="696.32" cy="191" r="9.52" fill="#4ab7de" opacity="0.28"/>
 <g><title>2026-10-03 · 1 contribution</title><rect x="690.22" y="184.9" width="12.21" height="12.21" rx="3.5" fill="#4ab7de" stroke="#05212e" stroke-width="1.1"/></g>
+<circle cx="848.4" cy="83" r="9.52" fill="#156380" opacity="0.28"/>
+<g><title>2026-12-06 · 2 contributions</title><rect x="842.29" y="76.9" width="12.21" height="12.21" rx="3.5" fill="#156380" stroke="#05212e" stroke-width="1.1"/></g>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#164f65" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 864 27 V 16 H 853" fill="none" stroke="#164f65" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 16 211 V 222 H 27" fill="none" stroke="#164f65" stroke-width="1.25" stroke-linecap="square"/>
@@ -1013,7 +1013,7 @@
 <text x="38" y="22" fill="#052e16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">D12ROCKS</text>
 <text x="176" y="22" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">CSS OSIRIS  ·  SD 26340.6</text>
 <text x="852" y="22" fill="#164f65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.8" font-weight="650">Q-TRANSMIT</text>
-<text x="28" y="40" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  50 packets in the burst</text>
+<text x="28" y="40" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  52 packets in the burst</text>
 <text x="852" y="40" fill="#164f65" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="end" dominant-baseline="middle" letter-spacing="1.4" font-weight="650">LOCKED</text>
 <line x1="22" y1="52.0" x2="858" y2="52.0" stroke="#d3e3e8" stroke-width="1"/>
 <text x="57.6" y="64" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">DEC</text>
@@ -1031,7 +1031,7 @@
 <text x="38" y="101" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">MON</text>
 <text x="38" y="137" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">WED</text>
 <text x="38" y="173" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">FRI</text>
-<text x="28" y="220" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#3f6b4e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#e4eef0"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#b7d8e4"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#4ab7de"/>

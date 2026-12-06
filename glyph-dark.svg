@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks xenogloss</title>
-<desc>Xenogloss decoder for D12rocks. CSS OSIRIS, SD 26340.6. 8 signs read clear.</desc>
+<desc>Xenogloss decoder for D12rocks. CSS OSIRIS, SD 26340.6. 9 signs read clear.</desc>
 <defs>
 <radialGradient id="glyph-dark-bg" cx="80%" cy="20%" r="95%"><stop offset="0%" stop-color="#131a0c"/><stop offset="100%" stop-color="#0a0c07"/></radialGradient>
 </defs>
@@ -379,7 +379,8 @@
 <path d="M 830.62 154.42 L 831.2 153.41 L 833.86 157.09" fill="none" stroke="#788a5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" pathLength="24" stroke-dasharray="24"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="3.98s" begin="-2.04s" repeatCount="indefinite"/></path>
 <path d="M 830.4 174.87 L 835.43 169.88 L 834.83 172.56" fill="none" stroke="#788a5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" pathLength="24" stroke-dasharray="24"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="3.98s" begin="-2.04s" repeatCount="indefinite"/></path>
 <path d="M 829.86 192.36 L 835.1 193.39 L 830.21 193.35" fill="none" stroke="#788a5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" pathLength="24" stroke-dasharray="24"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="3.98s" begin="-2.04s" repeatCount="indefinite"/></path>
-<path d="M 846.47 79.75 L 846.19 83.35 L 847.64 82.05" fill="none" stroke="#788a5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" pathLength="24" stroke-dasharray="24"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="3.98s" begin="-2.08s" repeatCount="indefinite"/></path>
+<g><title>2026-12-06 · 2 contributions</title><rect x="842.29" y="76.9" width="12.21" height="12.21" rx="3.5" fill="#c0f08a" opacity="0.9"/></g>
+<path d="M 846.47 79.75 L 846.19 83.35 L 847.64 82.05" fill="none" stroke="#d6f5a9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="24" stroke-dasharray="24"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="3.98s" begin="-2.08s" repeatCount="indefinite"/></path>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#d6f5a9" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 864 27 V 16 H 853" fill="none" stroke="#d6f5a9" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 16 211 V 222 H 27" fill="none" stroke="#d6f5a9" stroke-width="1.25" stroke-linecap="square"/>
@@ -388,7 +389,7 @@
 <text x="38" y="22" fill="#f8efe4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">D12ROCKS</text>
 <text x="176" y="22" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">CSS OSIRIS  ·  SD 26340.6</text>
 <text x="852" y="22" fill="#c0f08a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.8" font-weight="650">XENOGLOSS</text>
-<text x="28" y="40" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  50 marks in the codex</text>
+<text x="28" y="40" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  52 marks in the codex</text>
 <text x="852" y="40" fill="#c0f08a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="end" dominant-baseline="middle" letter-spacing="1.4" font-weight="650">PARTIAL</text>
 <line x1="22" y1="52.0" x2="858" y2="52.0" stroke="#222c18" stroke-width="1"/>
 <text x="57.6" y="64" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">DEC</text>
@@ -406,7 +407,7 @@
 <text x="38" y="101" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">MON</text>
 <text x="38" y="137" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">WED</text>
 <text x="38" y="173" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">FRI</text>
-<text x="28" y="220" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#c4b09a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#161c0f"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#506b2a"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#96c44a"/>

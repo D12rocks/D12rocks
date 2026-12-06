@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="238" viewBox="0 0 880 238" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks hyperspace</title>
-<desc>Hyperspace lane for D12rocks. CSS OSIRIS, SD 26340.6. 8 beacons, 50 light-ticks.</desc>
+<desc>Hyperspace lane for D12rocks. CSS OSIRIS, SD 26340.6. 9 beacons, 52 light-ticks.</desc>
 <defs>
 <radialGradient id="warp-light-bg" cx="12%" cy="50%" r="95%"><stop offset="0%" stop-color="#fbf8ff"/><stop offset="100%" stop-color="#eee4f8"/></radialGradient>
 </defs>
@@ -386,7 +386,8 @@
 <circle cx="833.19" cy="155" r="1.15" fill="#631e8a" opacity="0.55"/>
 <circle cx="833.19" cy="173" r="1.15" fill="#631e8a" opacity="0.55"/>
 <circle cx="833.19" cy="191" r="1.15" fill="#631e8a" opacity="0.55"/>
-<circle cx="848.4" cy="83" r="1.15" fill="#631e8a" opacity="0.55"/>
+<line x1="808.4" y1="83" x2="848.4" y2="83" stroke="#941dd8" stroke-width="1.6" opacity="0.85"/>
+<g><title>2026-12-06 · 2 contributions</title><circle cx="848.4" cy="83" r="3.55" fill="#941dd8"/></g>
 <path d="M 16 27 V 16 H 27" fill="none" stroke="#941dd8" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 864 27 V 16 H 853" fill="none" stroke="#941dd8" stroke-width="1.25" stroke-linecap="square"/>
 <path d="M 16 211 V 222 H 27" fill="none" stroke="#941dd8" stroke-width="1.25" stroke-linecap="square"/>
@@ -395,7 +396,7 @@
 <text x="38" y="22" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">D12ROCKS</text>
 <text x="176" y="22" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">CSS OSIRIS  ·  SD 26340.6</text>
 <text x="852" y="22" fill="#941dd8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.8" font-weight="650">HYPERSPACE</text>
-<text x="28" y="40" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  8 beacons on the lane</text>
+<text x="28" y="40" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.4">SECTOR LYRA-9  ·  SOLACE  ·  AI JUNO  —  9 beacons on the lane</text>
 <text x="852" y="40" fill="#941dd8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="end" dominant-baseline="middle" letter-spacing="1.4" font-weight="650">INBOUND</text>
 <line x1="22" y1="52.0" x2="858" y2="52.0" stroke="#e5dbf0" stroke-width="1"/>
 <text x="57.6" y="64" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">DEC</text>
@@ -413,7 +414,7 @@
 <text x="38" y="101" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">MON</text>
 <text x="38" y="137" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">WED</text>
 <text x="38" y="173" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" text-anchor="end" dominant-baseline="middle" letter-spacing="0.6">FRI</text>
-<text x="28" y="220" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">50 COMMITS   ·   8 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   BEST STREAK 2</text>
+<text x="28" y="220" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="0.7">52 COMMITS   ·   9 ACTIVE DAYS   ·   PEAK 25 ON SEP 28   ·   STREAK 1</text>
 <rect x="800" y="216" width="8" height="8" rx="1.5" fill="#f0e8f8"/>
 <rect x="811" y="216" width="8" height="8" rx="1.5" fill="#dcbffe"/>
 <rect x="822" y="216" width="8" height="8" rx="1.5" fill="#a660fa"/>
