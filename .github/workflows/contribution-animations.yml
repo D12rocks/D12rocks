@@ -1,0 +1,70 @@
+name: Contribution animations
+
+# Rebuilds the contribution-field SVGs from the GitHub contribution calendar
+# and publishes them on the `output` branch, leaving main history free of
+# generated images. Each run is seeded by the UTC date, so the mission
+# (ship, sector, palette, pace, featured reading) changes every day and
+# repeats if the job is dispatched again the same day.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "generate/**"
+      - ".github/workflows/contribution-animations.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-animations
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the generator
+        run: python -m unittest discover -s generate -t generate
+
+      - name: Generate SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_LOGIN: ${{ github.repository_owner }}
+        run: python generate/build.py --out dist
+
+      - name: Publish SVGs to the output branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/contrib-svgs
+          cp dist/*.svg /tmp/contrib-svgs/
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output
+            git worktree add --force /tmp/output-branch origin/output
+          else
+            git worktree add --force --detach /tmp/output-branch
+            git -C /tmp/output-branch checkout --orphan output
+            git -C /tmp/output-branch rm -rf . >/dev/null 2>&1 || true
+          fi
+          find /tmp/output-branch -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/contrib-svgs/*.svg /tmp/output-branch/
+          git -C /tmp/output-branch add -A
+          if git -C /tmp/output-branch diff --cached --quiet; then
+            echo "Contribution SVGs are already current."
+            exit 0
+          fi
+          git -C /tmp/output-branch commit -m "Update contribution animations"
+          git -C /tmp/output-branch push origin HEAD:output

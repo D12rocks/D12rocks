@@ -45,6 +45,88 @@
 ---
 
 ### 📈 My GitHub Stats
+
+A new stardate every day. Today's featured reading is rewritten by the daily job — ship, sector, palette, and pace included. The systems below stay on the glass and restyle with the same mission.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/featured-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/featured-light.svg" />
+    <img alt="Today's featured sci-fi reading of Dhruv's GitHub contributions" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/featured-dark.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/circuit-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/circuit-light.svg" />
+    <img alt="Circuit bus: data pulses travel the traces between Dhruv's commit days" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/circuit-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/matrix-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/matrix-light.svg" />
+    <img alt="Matrix rain over Dhruv's GitHub contribution grid, with commit days locked lit" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/matrix-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/sonar-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/sonar-light.svg" />
+    <img alt="Sonar sweep scanning Dhruv's GitHub contributions and pinging commit days" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/sonar-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/synapse-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/synapse-light.svg" />
+    <img alt="Synapse map: Dhruv's commit days as neurons firing along the year" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/synapse-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/terminal-light.svg" />
+    <img alt="Terminal boot sequence typing Dhruv's contribution stats and compiling the grid" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/terminal-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/laser-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/laser-light.svg" />
+    <img alt="Laser lock acquiring Dhruv's commit days one target at a time" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/laser-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/spectrum-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/spectrum-light.svg" />
+    <img alt="Spectrum analyzer of Dhruv's GitHub contributions, one bar per week" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/spectrum-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-light.svg" />
+    <img alt="Glitch field: Dhruv's contribution grid tears and the commit days lock back in" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glitch-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/warp-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/warp-light.svg" />
+    <img alt="Hyperspace lanes: Dhruv's commit days as beacons streaming past the ship" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/warp-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glyph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glyph-light.svg" />
+    <img alt="Xenogloss decoder: alien sigils over Dhruv's year, commit days resolved" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/glyph-dark.svg" />
+  </picture>
+</p>
+
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=D12rocks&show_icons=true&theme=radical" alt="Dhruv's GitHub Stats" height="165"/>
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=D12rocks&theme=radical" alt="Dhruv's GitHub Streak" height="165"/>
