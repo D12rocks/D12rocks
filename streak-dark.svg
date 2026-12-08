@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="188" viewBox="0 0 880 188" role="img" shape-rendering="geometricPrecision">
+<title>D12rocks streak record</title>
+<desc>Streak record for NV SOLACE. Current 1, longest 2 (SEP 27 – SEP 28 2026).</desc>
+<defs>
+<radialGradient id="streak-dark-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#263314"/><stop offset="100%" stop-color="#0b0f07"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="880" height="188" fill="url(#streak-dark-bg)"/>
+<rect x="8.5" y="8.5" width="863" height="171" rx="12" fill="none" stroke="#3c4a24" stroke-width="1"/>
+<path d="M 16 27 V 16 H 27" fill="none" stroke="#eab85e" stroke-width="1.25" stroke-linecap="square"/>
+<path d="M 864 27 V 16 H 853" fill="none" stroke="#eab85e" stroke-width="1.25" stroke-linecap="square"/>
+<path d="M 16 161 V 172 H 27" fill="none" stroke="#eab85e" stroke-width="1.25" stroke-linecap="square"/>
+<path d="M 864 161 V 172 H 853" fill="none" stroke="#eab85e" stroke-width="1.25" stroke-linecap="square"/>
+<circle cx="28" cy="22" r="3.1" fill="#eab85e"><animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/></circle>
+<text x="40" y="22" fill="#e7f6f2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.5" font-weight="650">D12ROCKS</text>
+<text x="150" y="22" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">NV SOLACE  ·  SD 26342.8</text>
+<text x="852" y="22" fill="#eab85e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">STREAK</text>
+<line x1="22" y1="36" x2="858" y2="36" stroke="#3a481c" stroke-width="1"/>
+<text x="28" y="58" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">CURRENT</text>
+<text x="28" y="80" fill="#e7f6f2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" text-anchor="start" dominant-baseline="middle" font-weight="650">1</text>
+<text x="78" y="80" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">DAYS</text>
+<text x="220" y="58" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.2">LONGEST</text>
+<text x="220" y="80" fill="#eab85e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" text-anchor="start" dominant-baseline="middle" font-weight="650">2</text>
+<text x="268" y="80" fill="#e7f6f2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="0.6">SEP 27 – SEP 28 2026</text>
+<text x="28" y="112" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="start" dominant-baseline="middle" letter-spacing="0.6">BEST DAY  25 ON SEP 28 2026</text>
+<text x="360" y="112" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="start" dominant-baseline="middle" letter-spacing="0.6">ACTIVE DAYS  14</text>
+<text x="560" y="58" fill="#8ea4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.4">FUEL</text>
+<rect x="560" y="72" width="280" height="14" rx="7" fill="#263313"/>
+<rect x="560" y="75.5" width="0" height="7" rx="3" fill="#eab85e"><animate attributeName="width" values="0;136;136" keyTimes="0;0.4;1" dur="4.2s" begin="0.2s" repeatCount="indefinite"/></rect>
+<text x="840" y="104" fill="#eab85e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.2">1 / 2</text>
+<rect x="28" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="73.78" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="119.56" y="156" width="41.78" height="8" rx="1.5" fill="#eab85e" opacity="0.95"/>
+<rect x="165.33" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="211.11" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="256.89" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="302.67" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="348.44" y="136" width="41.78" height="28" rx="1.5" fill="#eab85e" opacity="0.95"/>
+<rect x="394.22" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="440" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="485.78" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="531.56" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="577.33" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="623.11" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="668.89" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="714.67" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="760.44" y="161" width="41.78" height="3" rx="1.5" fill="#263313" opacity="0.8"/>
+<rect x="806.22" y="158" width="41.78" height="6" rx="1.5" fill="#eab85e" opacity="0.95"/>
+</svg>
