@@ -217,6 +217,104 @@ def load_calendar(login: str, token: str | None = None, source_file: str | None 
     raise FetchError(f"could not load contributions for {login} ({detail})")
 
 
+def _graphql(token: str, query: str, variables: dict) -> dict:
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    raw = _request(
+        GRAPHQL_URL,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+        },
+    )
+    payload = json.loads(raw.decode("utf-8"))
+    if payload.get("errors"):
+        raise FetchError(payload["errors"][0].get("message", "graphql error"))
+    return payload.get("data") or {}
+
+
+def fetch_profile(login: str, token: str) -> dict:
+    """Public profile totals: every contribution year, owned repos, and language bytes.
+
+    The default Actions token reads public contributions and public repositories.
+    Private contributions showed up as restrictedContributionsCount when the token
+    can see them; a zero there means the public calendar is the whole story.
+    """
+    if not token:
+        raise FetchError("GITHUB_TOKEN is required to build the stats cards")
+    overview = _graphql(
+        token,
+        """
+        query($login: String!) {
+          user(login: $login) {
+            contributionsCollection { contributionYears }
+            repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+              totalCount
+              nodes {
+                stargazerCount
+                languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                  edges { size node { name } }
+                }
+              }
+            }
+          }
+        }
+        """,
+        {"login": login},
+    )
+    user = overview.get("user")
+    if not user:
+        raise FetchError(f"no GitHub user named {login}")
+    years = user["contributionsCollection"]["contributionYears"]
+    if not years:
+        years = [__import__("datetime").date.today().year]
+    aliases = []
+    for year in years:
+        aliases.append(
+            f"""
+            y{year}: contributionsCollection(from: "{year}-01-01T00:00:00Z", to: "{year}-12-31T23:59:59Z") {{
+              contributionCalendar {{ weeks {{ contributionDays {{ date contributionCount }} }} }}
+              totalCommitContributions
+              totalIssueContributions
+              totalPullRequestContributions
+              restrictedContributionsCount
+            }}
+            """
+        )
+    history = _graphql(token, "query($login: String!) { user(login: $login) { " + "\n".join(aliases) + " } }", {"login": login})
+    owner = history["user"]
+    days: dict[str, int] = {}
+    commits = prs = issues = restricted = 0
+    for year in years:
+        block = owner[f"y{year}"]
+        commits += int(block["totalCommitContributions"])
+        prs += int(block["totalPullRequestContributions"])
+        issues += int(block["totalIssueContributions"])
+        restricted += int(block["restrictedContributionsCount"])
+        for week in block["contributionCalendar"]["weeks"]:
+            for item in week["contributionDays"]:
+                days[item["date"]] = max(days.get(item["date"], 0), int(item["contributionCount"]))
+    languages: dict[str, int] = {}
+    stars = 0
+    nodes = user["repositories"]["nodes"]
+    for repo in nodes:
+        stars += int(repo["stargazerCount"])
+        for edge in repo["languages"]["edges"]:
+            languages[edge["node"]["name"]] = languages.get(edge["node"]["name"], 0) + int(edge["size"])
+    return {
+        "days": days,
+        "commits": commits,
+        "prs": prs,
+        "issues": issues,
+        "restricted": restricted,
+        "repos": int(user["repositories"]["totalCount"]),
+        "stars": stars,
+        "languages": sorted(languages.items(), key=lambda item: item[1], reverse=True),
+    }
+
+
 def dump_calendar(calendar: Calendar, path: str) -> None:
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(calendar_to_json(calendar), handle, indent=2)

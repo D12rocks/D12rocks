@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from contrib_field import circuit, glitch, glyph, laser, matrix, sonar, spectrum, synapse, terminal, warp
 from contrib_field.fetch import calendar_from_json
 from contrib_field.model import Calendar, Day, select_nodes, streaks
+from contrib_field.cards import analyze, render_cards
 from contrib_field.roll import ANIMATIONS, featured_on, roll_for
 from contrib_field.svg import assert_safe
 
@@ -125,6 +126,42 @@ class SvgTests(unittest.TestCase):
         calendar = make_year(active, weeks=53)
         for render in RENDERERS:
             assert_safe(render(calendar, "dark"))
+
+    def test_all_time_streak_ignores_future_empty_days(self):
+        days = {
+            "2026-06-24": 3,
+            "2026-06-25": 1,
+            "2026-06-27": 1,
+            "2026-09-27": 2,
+            "2026-09-28": 25,
+            "2026-12-06": 4,
+            "2026-12-07": 0,
+            "2026-12-08": 0,
+            "2026-12-31": 0,
+        }
+        record = analyze(days, date(2026, 12, 8))
+        self.assertEqual(record.current, 0)
+        self.assertEqual(record.longest, 2)
+        self.assertEqual(record.longest_start, date(2026, 9, 27))
+        self.assertEqual(record.longest_end, date(2026, 9, 28))
+        self.assertEqual(record.total, 36)
+        self.assertEqual(record.best_count, 25)
+        profile = {
+            "days": days,
+            "commits": 10,
+            "prs": 1,
+            "issues": 0,
+            "repos": 2,
+            "stars": 0,
+            "languages": [("Python", 1000), ("HTML", 200)],
+            "restricted": 0,
+        }
+        cards = render_cards(profile, "dark", roll_for(date(2026, 12, 8)))
+        self.assertEqual(set(cards), {"telemetry", "streak", "languages"})
+        for svg in cards.values():
+            assert_safe(svg)
+            self.assertNotIn("vercel", svg)
+            self.assertNotIn("herokuapp", svg)
 
     def test_ten_day_cycle_shows_each_system_once(self):
         epoch = date(1970, 1, 1)

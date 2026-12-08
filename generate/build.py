@@ -21,7 +21,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from contrib_field import circuit, glitch, glyph, laser, matrix, sonar, spectrum, synapse, terminal, warp
-from contrib_field.fetch import FetchError, dump_calendar, load_calendar
+from contrib_field.cards import render_cards
+from contrib_field.fetch import FetchError, dump_calendar, fetch_profile, load_calendar
 from contrib_field.roll import roll_for
 from contrib_field.svg import assert_safe
 
@@ -94,6 +95,17 @@ def main() -> int:
             path.write_text(svg, encoding="utf-8")
             written.append(path)
             print(f"  {path.name:24} {path.stat().st_size:7} bytes  <- {name}")
+    token = args.token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    profile = fetch_profile(login, token)
+    if profile["restricted"]:
+        print(f"note: {profile['restricted']} restricted contributions are not in the public calendar")
+    for theme in THEMES:
+        for name, svg in render_cards(profile, theme, roll).items():
+            assert_safe(svg)
+            path = out_dir / f"{name}-{theme}.svg"
+            path.write_text(svg, encoding="utf-8")
+            written.append(path)
+            print(f"  {path.name:24} {path.stat().st_size:7} bytes")
     if not written:
         print("error: nothing generated", file=sys.stderr)
         return 1
