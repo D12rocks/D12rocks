@@ -57,11 +57,25 @@
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=D12rocks&show_icons=true&theme=radical" alt="Dhruv's GitHub Stats" height="165"/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=D12rocks&theme=radical" alt="Dhruv's GitHub Streak" height="165"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/telemetry-light.svg" />
+    <img alt="Ship telemetry for Dhruv's GitHub contributions, commits, pull requests, repos and stars" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/telemetry-dark.svg" />
+  </picture>
 </p>
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=D12rocks&layout=compact&theme=radical" alt="Top Languages" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/streak-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/streak-light.svg" />
+    <img alt="Streak record: current streak, longest streak with dates, best day and recent weeks" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/streak-dark.svg" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/D12rocks/D12rocks/output/languages-light.svg" />
+    <img alt="Languages by bytes across Dhruv's public repositories" src="https://raw.githubusercontent.com/D12rocks/D12rocks/output/languages-dark.svg" />
+  </picture>
 </p>
 
 ---
