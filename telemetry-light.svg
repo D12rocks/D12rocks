@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="176" viewBox="0 0 880 176" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks ship telemetry</title>
-<desc>Ship telemetry for NV SOLACE. 75 contributions all-time, 56 this year, 63 commits.</desc>
+<desc>Ship telemetry for CSS ARGUS. 75 contributions all-time, 56 this year, 63 commits.</desc>
 <defs>
-<radialGradient id="telemetry-light-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#fdfefb"/><stop offset="100%" stop-color="#f1f6e6"/></radialGradient>
+<radialGradient id="telemetry-light-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#fbfbfe"/><stop offset="100%" stop-color="#e6e7f6"/></radialGradient>
 </defs>
 <rect x="0" y="0" width="880" height="176" fill="url(#telemetry-light-bg)"/>
-<rect x="8.5" y="8.5" width="863" height="159" rx="12" fill="none" stroke="#dae4c5" stroke-width="1"/>
-<path d="M 16 27 V 16 H 27" fill="none" stroke="#76590f" stroke-width="1.25" stroke-linecap="square"/>
-<path d="M 864 27 V 16 H 853" fill="none" stroke="#76590f" stroke-width="1.25" stroke-linecap="square"/>
-<path d="M 16 149 V 160 H 27" fill="none" stroke="#76590f" stroke-width="1.25" stroke-linecap="square"/>
-<path d="M 864 149 V 160 H 853" fill="none" stroke="#76590f" stroke-width="1.25" stroke-linecap="square"/>
-<circle cx="28" cy="22" r="3.1" fill="#76590f"><animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/></circle>
+<rect x="8.5" y="8.5" width="863" height="159" rx="12" fill="none" stroke="#c5c6e4" stroke-width="1"/>
+<path d="M 16 27 V 16 H 27" fill="none" stroke="#0f4e76" stroke-width="1.25" stroke-linecap="square"/>
+<path d="M 864 27 V 16 H 853" fill="none" stroke="#0f4e76" stroke-width="1.25" stroke-linecap="square"/>
+<path d="M 16 149 V 160 H 27" fill="none" stroke="#0f4e76" stroke-width="1.25" stroke-linecap="square"/>
+<path d="M 864 149 V 160 H 853" fill="none" stroke="#0f4e76" stroke-width="1.25" stroke-linecap="square"/>
+<circle cx="28" cy="22" r="3.1" fill="#0f4e76"><animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/></circle>
 <text x="40" y="22" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.5" font-weight="650">D12ROCKS</text>
-<text x="150" y="22" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">NV SOLACE  ·  SD 26342.8</text>
-<text x="852" y="22" fill="#76590f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">TELEMETRY</text>
-<line x1="22" y1="36" x2="858" y2="36" stroke="#e6ecd5" stroke-width="1"/>
+<text x="150" y="22" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">CSS ARGUS  ·  SD 26343.9</text>
+<text x="852" y="22" fill="#0f4e76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">TELEMETRY</text>
+<line x1="22" y1="36" x2="858" y2="36" stroke="#d5d6ec" stroke-width="1"/>
 <text x="24" y="58" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">THIS YEAR</text>
 <text x="24" y="76" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">56</text>
-<rect x="24" y="90" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="24" y="90" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;163.75;163.75" keyTimes="0;0.4;1" dur="4.2s" begin="0s" repeatCount="indefinite"/></rect>
+<rect x="24" y="90" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="24" y="90" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;163.75;163.75" keyTimes="0;0.4;1" dur="4.2s" begin="0s" repeatCount="indefinite"/></rect>
 <text x="235.5" y="58" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">ALL-TIME</text>
 <text x="235.5" y="76" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">75</text>
-<rect x="235.5" y="90" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="235.5" y="90" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;189.5;189.5" keyTimes="0;0.4;1" dur="4.2s" begin="0.08s" repeatCount="indefinite"/></rect>
+<rect x="235.5" y="90" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="235.5" y="90" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;189.5;189.5" keyTimes="0;0.4;1" dur="4.2s" begin="0.08s" repeatCount="indefinite"/></rect>
 <text x="447" y="58" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">COMMITS</text>
 <text x="447" y="76" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">63</text>
-<rect x="447" y="90" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="447" y="90" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;173.68;173.68" keyTimes="0;0.4;1" dur="4.2s" begin="0.16s" repeatCount="indefinite"/></rect>
+<rect x="447" y="90" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="447" y="90" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;173.68;173.68" keyTimes="0;0.4;1" dur="4.2s" begin="0.16s" repeatCount="indefinite"/></rect>
 <text x="658.5" y="58" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">PULL REQUESTS</text>
 <text x="658.5" y="76" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">3</text>
-<rect x="658.5" y="90" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="658.5" y="90" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;37.9;37.9" keyTimes="0;0.4;1" dur="4.2s" begin="0.24s" repeatCount="indefinite"/></rect>
+<rect x="658.5" y="90" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="658.5" y="90" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;37.9;37.9" keyTimes="0;0.4;1" dur="4.2s" begin="0.24s" repeatCount="indefinite"/></rect>
 <text x="24" y="112" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">ISSUES</text>
 <text x="24" y="130" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">0</text>
-<rect x="24" y="144" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="24" y="144" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;8;8" keyTimes="0;0.4;1" dur="4.2s" begin="0.32s" repeatCount="indefinite"/></rect>
+<rect x="24" y="144" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="24" y="144" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;8;8" keyTimes="0;0.4;1" dur="4.2s" begin="0.32s" repeatCount="indefinite"/></rect>
 <text x="235.5" y="112" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">REPOS</text>
 <text x="235.5" y="130" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">8</text>
-<rect x="235.5" y="144" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="235.5" y="144" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;61.89;61.89" keyTimes="0;0.4;1" dur="4.2s" begin="0.4s" repeatCount="indefinite"/></rect>
+<rect x="235.5" y="144" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="235.5" y="144" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;61.89;61.89" keyTimes="0;0.4;1" dur="4.2s" begin="0.4s" repeatCount="indefinite"/></rect>
 <text x="447" y="112" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">STARS</text>
 <text x="447" y="130" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">1</text>
-<rect x="447" y="144" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="447" y="144" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;21.88;21.88" keyTimes="0;0.4;1" dur="4.2s" begin="0.48s" repeatCount="indefinite"/></rect>
+<rect x="447" y="144" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="447" y="144" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;21.88;21.88" keyTimes="0;0.4;1" dur="4.2s" begin="0.48s" repeatCount="indefinite"/></rect>
 <text x="658.5" y="112" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">ACTIVE DAYS</text>
 <text x="658.5" y="130" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" text-anchor="start" dominant-baseline="middle" font-weight="650">14</text>
-<rect x="658.5" y="144" width="189.5" height="7" rx="3" fill="#e7eed5"/>
-<rect x="658.5" y="144" width="0" height="7" rx="3" fill="#76590f"><animate attributeName="width" values="0;81.87;81.87" keyTimes="0;0.4;1" dur="4.2s" begin="0.56s" repeatCount="indefinite"/></rect>
+<rect x="658.5" y="144" width="189.5" height="7" rx="3" fill="#d5d6ee"/>
+<rect x="658.5" y="144" width="0" height="7" rx="3" fill="#0f4e76"><animate attributeName="width" values="0;81.87;81.87" keyTimes="0;0.4;1" dur="4.2s" begin="0.56s" repeatCount="indefinite"/></rect>
 </svg>
