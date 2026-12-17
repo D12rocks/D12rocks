@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="176" viewBox="0 0 880 176" role="img" shape-rendering="geometricPrecision">
 <title>D12rocks ship telemetry</title>
-<desc>Ship telemetry for ISV COBALT. 75 contributions all-time, 56 this year, 63 commits.</desc>
+<desc>Ship telemetry for NV ARGUS. 75 contributions all-time, 56 this year, 63 commits.</desc>
 <defs>
 <radialGradient id="telemetry-light-bg" cx="50%" cy="0%" r="95%"><stop offset="0%" stop-color="#fefbfd"/><stop offset="100%" stop-color="#f6e6f5"/></radialGradient>
 </defs>
@@ -13,7 +13,7 @@
 <path d="M 864 149 V 160 H 853" fill="none" stroke="#3e0f76" stroke-width="1.25" stroke-linecap="square"/>
 <circle cx="28" cy="22" r="3.1" fill="#3e0f76"><animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/></circle>
 <text x="40" y="22" fill="#102033" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="start" dominant-baseline="middle" letter-spacing="1.5" font-weight="650">D12ROCKS</text>
-<text x="150" y="22" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">ISV COBALT  ·  SD 26350.6</text>
+<text x="150" y="22" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="start" dominant-baseline="middle" letter-spacing="0.8">NV ARGUS  ·  SD 26351.7</text>
 <text x="852" y="22" fill="#3e0f76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" dominant-baseline="middle" letter-spacing="1.6" font-weight="650">TELEMETRY</text>
 <line x1="22" y1="36" x2="858" y2="36" stroke="#ecd5ec" stroke-width="1"/>
 <text x="24" y="58" fill="#5c6e84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="start" dominant-baseline="middle" letter-spacing="1.1">THIS YEAR</text>
